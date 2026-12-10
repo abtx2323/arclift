@@ -86,6 +86,9 @@ Zen is Firefox-based, so it uses the same Library window:
 - **Zero tracking:** no analytics, cookies, fonts, CDNs or third-party scripts.
 - **Enforced, not promised:** the page’s CSP blocks every outgoing request, including `fetch`, XHR, images, fonts and beacons. Open DevTools → Network while you use it: after the page loads, nothing goes out.
 - **Works offline:** save the page (or clone the repo) and open `index.html` with Wi-Fi off.
+- **Locked-down scripts:** only ArcLift’s own two scripts can run (pinned by SHA-256 in the CSP, no `'unsafe-inline'`), and Trusted Types blocks HTML-injection sinks. A malicious tab title in your file can’t run code.
+
+See [SECURITY.md](SECURITY.md) for the full threat model, how to verify the live page against the source, and how to report a vulnerability privately.
 
 ## Local development & self-hosting
 
@@ -101,6 +104,16 @@ open index.html            # macOS  (Windows: start index.html, Linux: xdg-open 
 # Option B: serve it (optional; the clipboard API is friendlier on http://localhost)
 python3 -m http.server 8000   # → http://localhost:8000
 ```
+
+### Editing the scripts
+
+The CSP allows only the exact bytes of the two inline `<script>` blocks. If you change either one, the page will refuse to run it until you update the hashes in the `Content-Security-Policy` meta tag. Print the new values with:
+
+```bash
+python3 -c "import re,hashlib,base64;s=open('index.html',encoding='utf-8').read();[print(\"'sha256-%s'\"%base64.b64encode(hashlib.sha256(b.encode()).digest()).decode()) for b in re.findall(r'<script\\b[^>]*>(.*?)</script>',s,re.S)]"
+```
+
+Replace the two `'sha256-…'` values in `script-src` with the output, in the same order. If the page stops working after an edit, check DevTools → Console for a CSP error.
 
 **Host your own copy on GitHub Pages:** fork the repo → **Settings → Pages** → *Deploy from a branch* → `main` / `(root)` → Save. Your copy goes live at `https://<your-username>.github.io/arclift/`.
 

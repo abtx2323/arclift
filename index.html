@@ -3,9 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- Privacy guarantee: this policy forbids every network request (fetch, XHR, beacons, images, fonts, frames, form posts).
-     Your StorableSidebar.json is read and converted entirely inside this tab. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; font-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; form-action 'none'; base-uri 'none'">
+<!-- Privacy & security guarantee. This policy:
+     - forbids every network request (fetch, XHR, beacons, images, fonts, frames, form posts), so your
+       StorableSidebar.json is read and converted entirely inside this tab;
+     - lets only the two inline scripts below run, pinned by SHA-256 (no 'unsafe-inline' for scripts);
+     - turns on Trusted Types, so HTML-injection sinks such as innerHTML are blocked outright.
+     If you edit either inline script, recompute the hashes (see README → "Editing the scripts"). -->
+
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-4S5fh4AlVlclt23dnOs3CsZZMstdbZGNKJQ0crZIbCE=' 'sha256-iBBvPNszjXp4A3sOfZPjrUPWt/UzTJ3gFPZvN0YZwM8='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; font-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; form-action 'none'; base-uri 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#09090f">
